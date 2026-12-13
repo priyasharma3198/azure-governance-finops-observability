@@ -1,0 +1,24 @@
+{
+  "regions": [
+    {
+      "name": "India",
+      "vms": [
+        {"name": "pqrs-prod-india-fe-vm-1", "tier": "Frontend", "sku": "Standard_D4s_v5", "avg_cpu_pct": 18.4, "has_public_ip": false},
+        {"name": "pqrs-prod-india-fe-vm-2", "tier": "Frontend", "sku": "Standard_D4s_v5", "avg_cpu_pct": 21.0, "has_public_ip": false},
+        {"name": "pqrs-prod-india-be-vm-1", "tier": "Backend", "sku": "Standard_D4s_v5", "avg_cpu_pct": 54.2, "has_public_ip": false},
+        {"name": "pqrs-prod-india-be-vm-2", "tier": "Backend", "sku": "Standard_D4s_v5", "avg_cpu_pct": 51.8, "has_public_ip": false},
+        {"name": "pqrs-prod-india-db-vm-1", "tier": "Database", "sku": "Standard_E4s_v5", "avg_cpu_pct": 63.5, "has_public_ip": false}
+      ]
+    },
+    {
+      "name": "USA",
+      "vms": [
+        {"name": "pqrs-prod-usa-fe-vm-1", "tier": "Frontend", "sku": "Standard_D4s_v5", "avg_cpu_pct": 15.2, "has_public_ip": false},
+        {"name": "pqrs-prod-usa-fe-vm-2", "tier": "Frontend", "sku": "Standard_D4s_v5", "avg_cpu_pct": 16.9, "has_public_ip": false},
+        {"name": "pqrs-prod-usa-be-vm-1", "tier": "Backend", "sku": "Standard_D4s_v5", "avg_cpu_pct": 42.1, "has_cpu_spike": false, "has_public_ip": false},
+        {"name": "pqrs-prod-usa-be-vm-2", "tier": "Backend", "sku": "Standard_D4s_v5", "avg_cpu_pct": 44.0, "has_public_ip": false},
+        {"name": "pqrs-prod-usa-db-vm-1", "tier": "Database", "sku": "Standard_E4s_v5", "avg_cpu_pct": 58.7, "has_public_ip": false}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "properties": {
+    "displayName": "HLD Governance - Deny Direct Public IP on Workload VMs",
+    "policyType": "Custom",
+    "mode": "All",
+    "description": "Prevents direct Public IP assignment on Frontend, Backend, and Database VMs; enforces ingress via Application Gateway WAF and admin access via Azure Bastion.",
+    "parameters": {
+      "effect": {
+        "type": "String",
+        "defaultValue": "Deny",
+        "allowedValues": ["Audit", "Deny", "Disabled"]
+      }
+    },
+    "policyRule": {
+      "if": {
+        "allOf": [
+          {
+            "field": "type",
+            "equals": "Microsoft.Network/networkInterfaces"
+          },
+          {
+            "count": {
+              "field": "Microsoft.Network/networkInterfaces/ipconfigurations[*]",
+              "where": {
+                "field": "Microsoft.Network/networkInterfaces/ipconfigurations[*].publicIpAddress.id",
+                "exists": "true"
+              }
+            },
+            "greater": 0
+          }
+        ]
+      },
+      "then": {
+        "effect": "[parameters('effect')]"
+      }
+    }
+  }
+}

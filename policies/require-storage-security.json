@@ -1,0 +1,33 @@
+{
+  "properties": {
+    "displayName": "HLD Governance - Enforce TLS 1.2 & Disable Public Blob Access on Storage Account",
+    "policyType": "Custom",
+    "mode": "All",
+    "description": "Ensures regional Storage Accounts enforce TLS 1.2 minimum and disallow public nested blob access.",
+    "policyRule": {
+      "if": {
+        "allOf": [
+          {
+            "field": "type",
+            "equals": "Microsoft.Storage/storageAccounts"
+          },
+          {
+            "anyOf": [
+              {
+                "field": "Microsoft.Storage/storageAccounts/minimumTlsVersion",
+                "notEquals": "TLS1_2"
+              },
+              {
+                "field": "Microsoft.Storage/storageAccounts/allowBlobPublicAccess",
+                "equals": true
+              }
+            ]
+          }
+        ]
+      },
+      "then": {
+        "effect": "Deny"
+      }
+    }
+  }
+}

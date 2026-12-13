@@ -1,0 +1,36 @@
+{
+  "properties": {
+    "displayName": "HLD Governance - Require NSG on Frontend, Backend, and Database Subnets",
+    "policyType": "Custom",
+    "mode": "All",
+    "description": "Audits or denies VNet subnets (excluding AzureBastionSubnet, GatewaySubnet, AzureFirewallSubnet) that lack an associated Network Security Group.",
+    "parameters": {
+      "effect": {
+        "type": "String",
+        "defaultValue": "Deny",
+        "allowedValues": ["Audit", "Deny", "Disabled"]
+      }
+    },
+    "policyRule": {
+      "if": {
+        "allOf": [
+          {
+            "field": "type",
+            "equals": "Microsoft.Network/virtualNetworks/subnets"
+          },
+          {
+            "field": "name",
+            "notIn": ["AzureBastionSubnet", "GatewaySubnet", "AzureFirewallSubnet", "AppGatewaySubnet"]
+          },
+          {
+            "field": "Microsoft.Network/virtualNetworks/subnets/networkSecurityGroup.id",
+            "exists": "false"
+          }
+        ]
+      },
+      "then": {
+        "effect": "[parameters('effect')]"
+      }
+    }
+  }
+}
